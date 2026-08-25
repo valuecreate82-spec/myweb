@@ -1,0 +1,301 @@
+/* ─────────────────────────────────────────────
+   고개끄덕 책방 — 공통 스타일
+   index.html / menu.html / news.html 이 함께 씁니다.
+   색: 종이 · 잉크 · 귤껍질 주황 하나
+   글꼴: 명조 계열만 (고딕 없음)
+   ───────────────────────────────────────────── */
+
+:root{
+  --paper:#f5f0e6;
+  --paper-2:#eee7d9;
+  --ink:#221d17;
+  --ink-soft:#5d5449;
+  --ink-faint:#8d8375;
+  --rule:#d8cfbd;
+  --tangerine:#c2601c;
+  --tangerine-wash:rgba(194,96,28,.07);
+  --tangerine-mark:rgba(194,96,28,.15);
+  --maxw:44rem;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#17140f;
+    --paper-2:#1f1b15;
+    --ink:#ece5d8;
+    --ink-soft:#b3a894;
+    --ink-faint:#7d7365;
+    --rule:#332c22;
+    --tangerine:#e08a45;
+    --tangerine-wash:rgba(224,138,69,.07);
+    --tangerine-mark:rgba(224,138,69,.18);
+  }
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Gowun Batang","Nanum Myeongjo",Batang,"Apple SD Gothic Neo",serif;
+  font-size:17px;
+  line-height:2;
+  letter-spacing:.01em;
+  word-break:keep-all;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgba(224,160,74,.10), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.014) 0 1px, transparent 1px 3px);
+}
+main,header,footer{position:relative;z-index:1}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:"Nanum Myeongjo",Batang,serif;font-weight:700;line-height:1.5;letter-spacing:-.01em;margin:0}
+p{margin:0 0 1.15rem}
+.soft{color:var(--ink-soft)}
+.mark-hl{font-weight:400;box-shadow:inset 0 -.55em 0 var(--tangerine-mark)}
+
+/* ── 상단 내비게이션 (전 페이지 공통) ── */
+.top{padding:2.2rem 0 0}
+.top .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.mark{font-family:"Nanum Myeongjo",serif;font-size:.95rem;letter-spacing:.28em;color:var(--ink-soft);text-decoration:none}
+a.mark:hover{color:var(--tangerine)}
+nav{display:flex;gap:1.4rem;font-size:.9rem}
+nav a{color:var(--ink-faint);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px;transition:color .25s,border-color .25s}
+nav a:hover{color:var(--tangerine);border-color:var(--tangerine)}
+nav a[aria-current]{color:var(--ink)}
+
+/* ── 섹션 공통 ── */
+section{padding:4.6rem 0}
+section + section{border-top:1px solid var(--rule)}
+.kicker{font-size:.74rem;letter-spacing:.34em;color:var(--tangerine);margin:0 0 1.5rem}
+h2{font-size:clamp(1.5rem,4.6vw,2rem);margin-bottom:1.6rem}
+
+/* ── 첫 화면: 히어로 ── */
+.hero{padding:5.5rem 0 4rem;text-align:center}
+.hero h1{font-size:clamp(2.6rem,9vw,4.4rem);font-weight:800;letter-spacing:.02em}
+.hero .nod{display:block;font-size:.78rem;letter-spacing:.5em;color:var(--tangerine);margin-bottom:1.6rem;font-family:"Nanum Myeongjo",serif}
+.lede{margin:2.6rem auto 0;max-width:26rem;font-size:clamp(1.1rem,3.6vw,1.35rem);line-height:1.95}
+.sub{margin:1.1rem 0 0;color:var(--ink-faint);font-size:.98rem}
+
+/* ── 첫 화면: 사다리 위 펼친 책 ── */
+.ladder{padding:1rem 0 5rem}
+.book{
+  max-width:30rem;margin:0 auto;background:var(--paper-2);
+  border:1px solid var(--rule);border-radius:2px;
+  padding:2.1rem 1.6rem 1.8rem;position:relative;
+  box-shadow:0 1px 0 var(--rule), 0 18px 40px -30px rgba(0,0,0,.5);
+}
+.book::after{content:"";position:absolute;top:1.4rem;bottom:1.4rem;left:50%;width:1px;background:var(--rule)}
+.book .label{font-size:.72rem;letter-spacing:.34em;color:var(--ink-faint);text-align:center;display:block;margin-bottom:1.2rem}
+.book p{margin:0;text-align:center;font-size:1.02rem;color:var(--ink-soft);line-height:2.1}
+.rungs{max-width:12rem;margin:0 auto;padding-top:.9rem}
+.rungs span{display:block;height:1px;background:var(--rule);margin:.7rem 0}
+.rungs span:nth-child(2){width:88%;margin-left:6%}
+.rungs span:nth-child(3){width:74%;margin-left:13%}
+
+/* ── 시작 이야기 ── */
+blockquote{
+  margin:2rem 0;padding:0 0 0 1.5rem;border-left:2px solid var(--tangerine);
+  color:var(--ink-soft);font-size:1.02rem;line-height:2.15;
+}
+blockquote em{font-style:normal;color:var(--ink);box-shadow:inset 0 -.5em 0 var(--tangerine-mark)}
+.aftermath{font-size:1.12rem;line-height:2.05}
+
+/* ── 공간: 세 감각 ── */
+.senses{display:grid;gap:2.4rem;margin-top:.6rem}
+@media (min-width:46rem){.senses{grid-template-columns:repeat(3,1fr);gap:2rem}}
+.senses h3{font-size:.98rem;color:var(--tangerine);margin-bottom:.7rem;font-weight:700}
+.senses p{font-size:.97rem;line-height:2.05;color:var(--ink-soft);margin:0}
+
+/* ── 단골 ── */
+.regular{background:var(--paper-2);border:1px solid var(--rule);padding:2.2rem 1.8rem;border-radius:2px}
+.regular .who{font-family:"Nanum Myeongjo",serif;font-size:1.1rem;margin-bottom:1.1rem;color:var(--ink)}
+.regular p{font-size:.97rem;color:var(--ink-soft)}
+.regular p:last-child{margin-bottom:0}
+.regular strong{font-weight:400;color:var(--ink)}
+
+/* ── 고집 ── */
+.never h2{margin-bottom:1.9rem}
+.quotes{display:flex;flex-direction:column;gap:.55rem;margin:0 0 1.9rem}
+.quotes span{color:var(--ink-faint);text-decoration:line-through;text-decoration-color:var(--tangerine);text-decoration-thickness:1px;font-size:1rem}
+.absent{list-style:none;padding:0;margin:1.9rem 0 0;font-size:.92rem;color:var(--ink-faint);display:flex;flex-wrap:wrap;gap:.5rem .9rem}
+.absent li::before{content:"\2014\00a0";color:var(--rule)}
+
+/* ── 첫 화면: 메뉴 맛보기 ── */
+.menu{list-style:none;padding:0;margin:0}
+.menu li{padding:1.9rem 0;border-bottom:1px solid var(--rule)}
+.menu li:first-child{border-top:1px solid var(--rule)}
+.menu .row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.menu .name{font-family:"Nanum Myeongjo",serif;font-size:1.12rem;font-weight:700}
+.menu .price{font-size:.95rem;color:var(--tangerine);white-space:nowrap}
+.menu .why{margin:.8rem 0 0;font-size:.95rem;color:var(--ink-soft);line-height:2.05}
+
+/* ── 링크 (밑줄 하나. 버튼 없음) ── */
+.more{display:inline-block;margin-top:2rem;font-size:.95rem;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--tangerine);padding-bottom:3px}
+.more:hover{color:var(--tangerine)}
+.backlink{display:block;padding:3.4rem 0 0;text-align:center;font-size:.95rem}
+.backlink a{color:var(--ink-faint);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.backlink a:hover{color:var(--tangerine);border-color:var(--tangerine)}
+
+/* ── 영업시간 ── */
+.hours{width:100%;border-collapse:collapse;font-size:.98rem;margin-top:.4rem}
+.hours tr{border-bottom:1px solid var(--rule)}
+.hours tr:first-child{border-top:1px solid var(--rule)}
+.hours th{text-align:left;font-weight:400;color:var(--ink-soft);padding:.95rem 0;white-space:nowrap}
+.hours td{text-align:right;padding:.95rem 0;color:var(--ink)}
+.hours .off td{color:var(--ink-faint)}
+.note{margin-top:1.6rem;font-size:.95rem;color:var(--tangerine)}
+
+/* ═══════════ 메뉴판 페이지 ═══════════ */
+
+/* 페이지 머리 */
+.page-head{padding:4.6rem 0 3.4rem;text-align:center}
+.page-head h1{font-size:clamp(2rem,7vw,3rem);font-weight:800;letter-spacing:.04em}
+.page-head .eyebrow{font-size:.74rem;letter-spacing:.42em;color:var(--tangerine);margin:0 0 1.4rem}
+.page-head .line{margin:1.8rem auto 0;max-width:24rem;color:var(--ink-soft);font-size:1.02rem}
+
+/* 대표 메뉴 3 — 크게 */
+.signature{padding-top:1rem}
+.sig{padding:3.4rem 0;border-top:1px solid var(--rule)}
+.sig:last-of-type{border-bottom:1px solid var(--rule)}
+.sig .num{
+  display:block;font-family:"Nanum Myeongjo",serif;font-size:1.5rem;
+  color:var(--tangerine);line-height:1;margin-bottom:1.1rem;
+}
+.sig h2{font-size:clamp(1.6rem,5.4vw,2.15rem);margin:0 0 .5rem;letter-spacing:0}
+.sig .price{font-size:1.02rem;color:var(--tangerine);margin:0 0 1.6rem}
+.sig .what{font-size:1.08rem;line-height:2;margin:0 0 1.5rem}
+.sig .story{
+  margin:0;padding:1.4rem 0 0;border-top:1px dotted var(--rule);
+  font-size:.97rem;color:var(--ink-soft);line-height:2.1;
+}
+.sig .story b{
+  display:block;font-weight:400;font-size:.72rem;letter-spacing:.3em;
+  color:var(--ink-faint);margin-bottom:.7rem;
+}
+.sig .story em{font-style:normal;color:var(--ink);box-shadow:inset 0 -.5em 0 var(--tangerine-mark)}
+
+/* 추천 조합 — 눈에 띄게 */
+.combos{background:var(--tangerine-wash);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.combos .kicker{text-align:center}
+.combos h2{text-align:center;margin-bottom:2.6rem}
+.combo-grid{display:grid;gap:1.2rem}
+@media (min-width:42rem){.combo-grid{grid-template-columns:1fr 1fr}}
+.combo{
+  background:var(--paper);border:1px solid var(--rule);border-radius:2px;
+  padding:1.7rem 1.5rem;position:relative;
+}
+.combo .when{
+  font-size:.74rem;letter-spacing:.24em;color:var(--tangerine);
+  display:block;margin-bottom:.9rem;
+}
+.combo .what{
+  font-family:"Nanum Myeongjo",serif;font-weight:700;font-size:1.05rem;
+  line-height:1.75;margin:0 0 .8rem;
+}
+.combo .desc{margin:0;font-size:.93rem;color:var(--ink-soft);line-height:2}
+
+/* 그 외 메뉴 — 가격표 */
+.pricelist{width:100%;border-collapse:collapse;font-size:.97rem;margin-top:.4rem}
+.pricelist tr{border-bottom:1px solid var(--rule)}
+.pricelist tr:first-child{border-top:1px solid var(--rule)}
+.pricelist th{
+  text-align:left;font-family:"Nanum Myeongjo",serif;font-weight:700;
+  padding:1.3rem 1rem 1.3rem 0;white-space:nowrap;vertical-align:top;color:var(--ink);
+}
+.pricelist td{padding:1.3rem 0;vertical-align:top;color:var(--ink-soft);line-height:1.9}
+.pricelist td.won{text-align:right;color:var(--tangerine);white-space:nowrap;padding-left:1rem}
+.pricelist .free td.won{color:var(--ink-faint)}
+@media (max-width:34rem){
+  .pricelist th,.pricelist td{display:block;padding:0}
+  .pricelist tr{padding:1.3rem 0;display:block}
+  .pricelist td.won{text-align:left;padding:.3rem 0 0}
+}
+
+/* ── 푸터 (전 페이지 공통) ── */
+footer{border-top:1px solid var(--rule);padding:3.6rem 0 4.4rem;font-size:.92rem;color:var(--ink-faint)}
+footer .cols{display:grid;gap:2rem}
+@media (min-width:46rem){footer .cols{grid-template-columns:1.3fr 1fr}}
+footer h3{font-size:.74rem;letter-spacing:.3em;color:var(--ink-soft);margin-bottom:.9rem;font-weight:400}
+footer p{margin:0 0 .4rem;line-height:1.95}
+footer a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule)}
+footer a:hover{color:var(--tangerine);border-color:var(--tangerine)}
+.made{margin-top:2.8rem;font-size:.8rem;color:var(--ink-faint);opacity:.75}
+
+/* ═══════════ 소식받기 페이지 ═══════════ */
+
+/* 어떤 소식을 보내는가 */
+.kinds{margin-top:.4rem}
+.kind{border-top:1px solid var(--rule);padding:2rem 0}
+.kind:last-child{border-bottom:1px solid var(--rule)}
+.kind .tag{font-size:.72rem;letter-spacing:.3em;color:var(--tangerine);display:block;margin-bottom:.7rem}
+.kind h3{font-size:1.16rem;margin:0 0 .8rem}
+.kind p{margin:0;font-size:.97rem;color:var(--ink-soft);line-height:2.1}
+.kind p + p{margin-top:.7rem}
+
+/* 예시 엽서 */
+.postcard{
+  background:var(--paper-2);border:1px solid var(--rule);border-radius:2px;
+  padding:2.4rem 1.9rem 2rem;position:relative;margin-top:.6rem;
+  box-shadow:0 18px 40px -32px rgba(0,0,0,.5);
+}
+.postcard::after{
+  content:"";position:absolute;top:1.1rem;right:1.1rem;
+  width:2.6rem;height:3.1rem;border:1px dashed var(--rule);border-radius:1px;
+}
+.postcard .stamped{font-size:.7rem;letter-spacing:.3em;color:var(--ink-faint);margin:0 0 1.6rem}
+.postcard h3{font-size:1.14rem;margin:0 0 1.3rem;max-width:70%}
+.postcard p{margin:0 0 .5rem;font-size:.99rem;color:var(--ink-soft);line-height:2.15}
+.postcard .gap{height:1.2rem}
+.postcard .sign{margin:1.4rem 0 0;color:var(--tangerine);font-size:1.02rem}
+
+/* 말투 규칙 */
+.rules{list-style:none;padding:0;margin:.4rem 0 0}
+.rules li{padding:.85rem 0;border-bottom:1px solid var(--rule);font-size:.97rem;color:var(--ink-soft);line-height:2}
+.rules li:first-child{border-top:1px solid var(--rule)}
+.rules li strong{font-weight:400;color:var(--ink)}
+
+/* 신청 양식 */
+.signup{
+  background:var(--paper-2);border:1px solid var(--rule);border-radius:2px;
+  padding:2.4rem 1.9rem;margin-top:.6rem;
+}
+.field{margin-bottom:1.8rem}
+.field label{display:block;font-size:.72rem;letter-spacing:.28em;color:var(--ink-faint);margin-bottom:.4rem}
+.field input[type=text],
+.field input[type=email]{
+  width:100%;background:transparent;border:0;border-bottom:1px solid var(--rule);
+  padding:.5rem 0;font-family:inherit;font-size:1.06rem;color:var(--ink);
+  line-height:1.9;border-radius:0;
+}
+.field input:focus{outline:none;border-bottom-color:var(--tangerine)}
+.field input::placeholder{color:var(--ink-faint);opacity:.55}
+.check{display:flex;gap:.65rem;align-items:flex-start;font-size:.94rem;color:var(--ink-soft);line-height:1.9;cursor:pointer}
+.check input{margin:.55rem 0 0;accent-color:var(--tangerine);flex:0 0 auto}
+.err{min-height:1.6em;margin:0 0 .4rem;font-size:.9rem;color:var(--tangerine)}
+.submit{
+  font-family:"Nanum Myeongjo",Batang,serif;font-size:.98rem;letter-spacing:.22em;
+  color:var(--ink);background:transparent;border:1px solid var(--ink-faint);
+  border-radius:2px;padding:.95rem 2.2rem;cursor:pointer;
+  transition:color .25s,border-color .25s,background .25s;
+}
+.submit:hover{color:var(--tangerine);border-color:var(--tangerine);background:var(--tangerine-wash)}
+.submit:focus-visible{outline:1px solid var(--tangerine);outline-offset:3px}
+.fineprint{margin:1.5rem 0 0;font-size:.88rem;color:var(--ink-faint);line-height:1.95}
+
+/* 감사 인사 */
+.thanks{display:none}
+.thanks.show{display:block}
+.thanks-box{
+  background:var(--tangerine-wash);border:1px solid var(--rule);border-radius:2px;
+  padding:3rem 1.9rem;text-align:center;margin-top:.6rem;
+}
+.thanks-box .nodding{
+  display:block;font-family:"Nanum Myeongjo",serif;font-size:1.5rem;
+  letter-spacing:.34em;color:var(--tangerine);margin-bottom:1.8rem;
+}
+.thanks-box p{margin:0 0 .8rem;font-size:1.04rem;line-height:2.1}
+.thanks-box p:last-of-type{margin-bottom:0}
+.thanks-box .quietly{color:var(--ink-soft);font-size:.95rem}
